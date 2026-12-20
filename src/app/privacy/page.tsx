@@ -18,14 +18,14 @@ export default function PrivacyPage() {
         <li><strong>Account</strong> — your email address and a hashed (never plain-text) password.</li>
         <li><strong>Usage</strong> — how much AI usage and how many Tab completions your account uses, so we can apply your plan’s limits. For each request we record the time, the model, token counts and estimated cost, not its content.</li>
         <li><strong>Chats</strong> — your conversations with the agent are stored so you can return to them in your chat history. You can delete a chat at any time.</li>
-        <li><strong>Payments</strong> — handled by our payment provider ([provider]). We store only the customer and subscription reference IDs and your subscription status. We never receive or store card numbers or bank details.</li>
+        <li><strong>Payments</strong> — handled by our payment provider (Stripe). We store only the customer and subscription reference IDs and your subscription status. We never receive or store card numbers or bank details.</li>
         <li><strong>Crash reports</strong> — only if you turn on usage statistics in Settings › Privacy (off by default). When the app crashes, a report with technical details (error, app version, operating system) is sent to our error-tracking service ([Sentry]). Before it leaves your computer, sign-in tokens, API keys and your local file paths are removed from it.</li>
         <li><strong>Anonymous usage statistics</strong> — off by default. If you turn them on in Settings › Privacy, the app records which features you use, without code, file names or personal data, in a file on your computer that keeps at most 2,000 entries.</li>
         <li><strong>Settings on your computer</strong> — your settings and recent projects are kept in a file on your computer. Your sign-in tokens and any API keys you enter there are encrypted with your operating system’s protection where it provides one (Windows and macOS do).</li>
       </ul>
 
       <h2>Your code and AI providers</h2>
-      <p>When you use the agent, chat, Tab completions or Ctrl+K, the relevant parts of your code and your message are sent to our server and then to an AI model provider ([Google Gemini]) to generate the answer. We send only what the feature needs — for example the code around your cursor for a completion, or the files you attach with @.</p>
+      <p>When you use the agent, chat, Tab completions or Ctrl+K, the relevant parts of your code and your message are sent to our server and then to an AI model provider (Google Gemini, OpenAI, or Anthropic) to generate the answer. We send only what the feature needs — for example the code around your cursor for a completion, or the files you attach with @.</p>
       <p>We do not sell your code, and we do not use it to train our own models. The AI provider processes it under its own terms for paid API use: [link to the provider’s data-use terms].</p>
       <p>Your project files stay on your computer. They are not uploaded unless a feature you use sends them, as described above and under Cloud Build.</p>
 

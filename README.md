@@ -19,7 +19,7 @@ Sign-in and the account pages need the Atomvs server (`SYNKRO_API_URL`; `.env.ex
 | Path | What it is | Linked from the desktop app |
 |---|---|---|
 | `/` | Landing page | — |
-| `/pricing` | Free vs Pro, FAQ | Upgrade to Pro (top bar, start page, settings) |
+| `/pricing` | Free, Pro, Pro+ & credit pack, FAQ | Upgrade to Pro (top bar, start page, settings) |
 | `/download` | Installers (link set in `src/lib/config.ts`) | — |
 | `/docs` | How to use Atomvs | Settings › Docs ↗ |
 | `/account` | Sign in, plan and usage | Settings › Atomvs Account › Open ↗ |
@@ -37,14 +37,17 @@ page scripts and the API needs no CORS.
 
 ## Payments
 
-Not connected yet. Until `NEXT_PUBLIC_CHECKOUT_URL` is set, the Pro button reads “Pro opens soon” instead of
-linking anywhere. When a provider is chosen (Lemon Squeezy or Stripe):
+Payments run through Stripe via the Atomvs server (`SYNKRO_API_URL`). The browser calls this site's API routes,
+which forward requests server-side using the user's httpOnly session cookie and validate the returned Stripe URL:
 
-1. Set `NEXT_PUBLIC_CHECKOUT_URL` (hosted checkout link) and `NEXT_PUBLIC_BILLING_PORTAL_URL` (customer portal).
-2. On the Atomvs server, add the webhook that sets `users.plan` to `pro` / `free` (Trello card **B5**).
+- `POST /api/billing/checkout` (`{ item: 'pro' | 'pro_plus' | 'credits_500' }`) → `POST /v1/billing/checkout`
+- `POST /api/billing/portal` → `POST /v1/billing/portal`
+
+Stripe returns users to `https://atomvs.com/account/billing?checkout=success|cancel`. No Stripe keys or static
+checkout URLs live in this repo.
 
 Plan limits shown on `/pricing` mirror `PLAN_POLICIES` in the app repo (`synkro`)
-(`packages/agent/src/models/usage-limits.ts`) — update both together.
+(`packages/agent/src/models/usage-limits.ts`) and `docs/plans/STRIPE.md` — update them together.
 
 ## Deploy
 

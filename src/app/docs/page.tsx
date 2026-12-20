@@ -108,7 +108,7 @@ export default function DocsPage() {
         <p>The full list is in <strong>Help › Keyboard Shortcuts</strong>.</p>
 
         <h2 id="plans">Plans and usage</h2>
-        <p>Every plan includes monthly credits for the agent and chat; see what is left in <strong>Settings › Plan & Usage</strong>. Free includes 150 credits a month on the fast model. Pro (4,000 credits) and Pro+ (12,000 credits) unlock every model and keep working on the fast model when credits run out. See <Link href="/pricing">pricing</Link>.</p>
+        <p>Every plan includes monthly credits for the agent and chat; see what is left in <strong>Settings › Plan &amp; Usage</strong>. Free includes 250 welcome credits (valid 14 days for new verified accounts) plus 100 credits a month on the fast model. Pro ($25/month, 5,000 credits) and Pro+ ($50/month, 12,000 credits) unlock every model and keep working on the fast model (50 credits/day) when credits run out. One-time packs of 500 credits ($5, valid 12 months) are available on every plan. Prices exclude applicable taxes. See <Link href="/pricing">pricing</Link>.</p>
       </article>
       </div>
     </div>
