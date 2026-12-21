@@ -16,30 +16,6 @@
 .pricing-orbits span:nth-child(3) { width: 2000px; height: 2000px; animation-duration: 140s; border-color: rgba(240,171,252,.05); }
 @keyframes orbit-turn { to { transform: scaleY(.31) rotate(360deg); } } /* 2D: no 3D plane for WebKit to mis-sort */
 
-/* Monthly / yearly switch. */
-.billing-toggle {
-  position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; align-self: flex-start; padding: 5px; border-radius: 999px;
-  border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-}
-.billing-toggle button {
-  position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 22px; border-radius: 999px;
-  font-size: 14px; font-weight: 600; color: rgba(228,228,231,.75); transition: color .3s;
-}
-.billing-toggle button[aria-checked="true"] { color: #0b0b12; }
-.billing-pill {
-  position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px; background: #fff;
-  box-shadow: 0 8px 26px -10px rgba(124,131,255,.9); transition: transform .45s var(--ease-out);
-}
-.billing-toggle[data-value="yearly"] .billing-pill { transform: translateX(100%); }
-.billing-save {
-  padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
-  color: #0b0b12; background: linear-gradient(135deg, #c7c9ff, #47c5fb); white-space: nowrap;
-}
-@media (max-width: 480px) {
-  .billing-toggle button { padding: 9px 14px; font-size: 13.5px; gap: 6px; }
-  .billing-save { font-size: 9.5px; padding: 2px 6px; }
-}
-
 /* Cards. */
 .plan-grid { display: grid; gap: 22px; align-items: stretch; }
 @media (min-width: 1024px) { .plan-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -84,7 +60,6 @@
 .plan-amount { font-family: var(--font-display); font-size: clamp(3rem, 4.2vw, 3.8rem); font-weight: 500; letter-spacing: -.05em; line-height: .9; color: #fff; animation: price-roll .5s var(--ease-out) both; }
 @keyframes price-roll { from { opacity: 0; transform: translateY(40%); } }
 .plan-period { display: flex; flex-direction: column; gap: 2px; padding-bottom: 4px; font-size: 13.5px; color: rgba(212,212,216,.7); }
-.plan-permonth { font-style: normal; font-size: 12px; color: #9ee6ff; }
 
 /* Credits meter (log scale), fills when the card scrolls in. */
 .plan-credits { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(255,255,255,.07); background: rgba(0,0,0,.28); }
@@ -123,11 +98,6 @@
 .spec-dots i { flex: 1; height: 5px; border-radius: 3px; background: rgba(255,255,255,.1); }
 .spec-dots i.on { background: linear-gradient(90deg, #7c83ff, #47c5fb); box-shadow: 0 0 8px -2px rgba(71,197,251,.8); }
 
-.spec-bars { display: flex; align-items: flex-end; gap: 4px; height: 26px; }
-.spec-bars i { width: 9px; border-radius: 3px; background: rgba(255,255,255,.1); }
-.spec-bars i:nth-child(1) { height: 40%; } .spec-bars i:nth-child(2) { height: 70%; } .spec-bars i:nth-child(3) { height: 100%; }
-.spec-bars i.on { background: linear-gradient(180deg, #c7c9ff, #7c83ff); box-shadow: 0 0 10px -3px rgba(124,131,255,.9); }
-
 .spec-status { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; color: #fff; }
 .spec-status i { position: relative; width: 8px; height: 8px; border-radius: 50%; }
 .spec-status i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ping 2s cubic-bezier(0,0,.2,1) infinite; }
@@ -148,9 +118,13 @@
   color: #0b0b12; background: linear-gradient(180deg, #fff, #d9dbff); box-shadow: 0 12px 36px -12px rgba(124,131,255,.8);
 }
 .plan-cta--ghost { color: #fff; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
-.plan-cta--ghost:hover { background: rgba(255,255,255,.1); }
-.plan-cta--soon { cursor: default; color: rgba(255,255,255,.85); background: rgba(124,131,255,.18); box-shadow: inset 0 0 0 1px rgba(158,163,255,.35); }
-.plan-card--max .plan-cta--soon { background: rgba(255,190,120,.12); box-shadow: inset 0 0 0 1px rgba(255,210,154,.3); }
+.plan-cta--ghost:not(:disabled):hover { background: rgba(255,255,255,.1); }
+
+/* One-time credit pack row under the three plan cards. */
+.pack-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 22px 26px; border-radius: 22px;
+}
 
 /* Comparison table. */
 .plan-check { flex-shrink: 0; color: #9ea3ff; }

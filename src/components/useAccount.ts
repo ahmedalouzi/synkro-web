@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { formatPlanName, formatShortDate, isFreePlan } from '@/lib/billing';
 import type { Account } from '@/lib/session';
 
 export type AccountState =
@@ -17,12 +18,37 @@ export function useAccount() {
     setState({ status: 'loading' });
     try {
       const res = await fetch('/api/account', { cache: 'no-store' });
-      if (res.status === 401) return setState({ status: 'signed-out' });
+      if (res.status === 401) {
+        setState({ status: 'signed-out' });
+        return null;
+      }
       const body = await res.json();
-      if (!res.ok) return setState({ status: 'error', message: body?.message || 'Could not load your account.' });
-      setState({ status: 'signed-in', account: body });
+      if (!res.ok) {
+        setState({ status: 'error', message: body?.message || 'Could not load your account.' });
+        return null;
+      }
+      setState({ status: 'signed-in', account: body as Account });
+      return body as Account;
     } catch {
       setState({ status: 'error', message: 'Could not reach Atomvs. Check your connection and try again.' });
+      return null;
+    }
+  }, []);
+
+  /** Silently refreshes account status in the background without flashing the loading state. */
+  const refresh = useCallback(async (): Promise<Account | null> => {
+    try {
+      const res = await fetch('/api/account', { cache: 'no-store' });
+      if (res.status === 401) {
+        setState({ status: 'signed-out' });
+        return null;
+      }
+      if (!res.ok) return null;
+      const body = (await res.json()) as Account;
+      setState({ status: 'signed-in', account: body });
+      return body;
+    } catch {
+      return null;
     }
   }, []);
 
@@ -35,17 +61,9 @@ export function useAccount() {
     setState({ status: 'signed-out' });
   }, []);
 
-  return { state, reload, signOut };
+  return { state, reload, refresh, signOut };
 }
 
-export const planName = (account: Account) => {
-  const plan = (account.tier || account.plan || 'free').toString();
-  // "pro_plus", "pro-plus", "proplus" and "pro+" all display as Pro+.
-  if (/^pro[\s_+-]*(plus|\+)$|^pro\+$/i.test(plan)) return 'Pro+';
-  return plan.charAt(0).toUpperCase() + plan.slice(1);
-};
-
-export const isFree = (account: Account) => /^free( plan)?$/i.test((account.tier || account.plan || 'free').toString());
-
-export const formatDate = (iso?: string) =>
-  iso ? new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+export const planName = (account: Account) => formatPlanName(account);
+export const isFree = (account: Account) => isFreePlan(account);
+export const formatDate = (iso?: string | null) => formatShortDate(iso);
