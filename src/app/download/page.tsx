@@ -82,7 +82,7 @@ export default async function DownloadPage() {
         </p>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {platforms(downloads).map((p, i) => (
           <div key={p.name} data-reveal style={{ transitionDelay: `${i * 80}ms` }}>
           <div className={`glass flex h-full flex-col gap-4 rounded-2xl p-6 ${p.files.length ? 'lift' : ''}`}>

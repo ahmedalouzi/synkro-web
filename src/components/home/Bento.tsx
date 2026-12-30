@@ -31,7 +31,7 @@ function DevicesDemo() {
     <div className="mini mini-devices" aria-hidden="true">
       <div className="morph-phone"><span /></div>
       <div className="morph-labels">
-        <span>iPhone 15</span><span>Pixel 8</span><span>Pixel Fold</span>
+        <span>Computer</span><span>Tablet</span><span>Phone</span>
       </div>
     </div>
   );
@@ -51,7 +51,7 @@ function AgentDemo() {
 function TemplatesDemo() {
   return (
     <div className="mini mini-templates" aria-hidden="true">
-      <span>Blank</span><span className="on">Material App</span><span>Bottom Nav</span><span>RN Tabs</span>
+      <span>Python</span><span className="on">TypeScript</span><span>Go</span><span>Rust</span><span>C#</span><span>Java</span>
     </div>
   );
 }
@@ -68,9 +68,9 @@ function VsCodeDemo() {
 const cards = [
   { title: 'Tab completions', text: 'Ghost text that finishes the line — or the whole expression — as you type.', demo: <TabDemo />, wide: true },
   { title: 'Edit in place', text: 'Select code, press Ctrl+K, say what to change. Review the diff inline.', demo: <InlineEditDemo /> },
-  { title: 'Every screen size', text: 'iPhone, Pixel, Galaxy and foldables, side by side with your code.', demo: <DevicesDemo /> },
-  { title: 'An agent you can trust', text: 'Every step and every diff is visible. Keep, undo, or restore a checkpoint.', demo: <AgentDemo />, wide: true },
-  { title: 'Start in seconds', text: 'Flutter and React Native templates, or describe the app and let it scaffold.', demo: <TemplatesDemo /> },
+  { title: 'Every screen size', text: 'Websites on computer, tablet and phone; apps on iPhone, Pixel, Galaxy and foldables.', demo: <DevicesDemo /> },
+  { title: 'An agent you can trust', text: 'It shows what it does, never reads your secret files, and asks before anything risky. Keep, undo, or go back.', demo: <AgentDemo />, wide: true },
+  { title: 'Any language', text: 'It writes the program, runs it, and tells you when a language is missing on your computer.', demo: <TemplatesDemo /> },
   { title: 'Your VS Code muscle memory', text: 'Same menus, palette and shortcuts. Import your settings in one click.', demo: <VsCodeDemo />, wide: true },
 ];
 

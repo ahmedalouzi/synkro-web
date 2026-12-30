@@ -3,9 +3,8 @@ import { latestDownloads } from '@/lib/latest-release';
 
 // The Download links follow the latest release: re-checked at most every 10 minutes.
 export const revalidate = 600;
-import { FlutterLogo, ReactLogo } from '@/components/Logos';
-import { Screenshot } from '@/components/Screenshot';
-import { LiveDemo } from '@/components/home/LiveDemo';
+import { WorkDemo } from '@/components/home/WorkDemo';
+import { Asks, BookingShow, Made } from '@/components/home/Made';
 import { Bento } from '@/components/home/Bento';
 import { SpaceScene } from '@/components/home/SpaceScene';
 import { PosterAtom } from '@/components/home/PosterAtom';
@@ -16,15 +15,15 @@ import { PlatformPicker } from '@/components/home/PlatformPicker';
 import { site } from '@/lib/config';
 import './home.css';
 
-const marquee = ['Flutter', 'React Native', 'Expo', 'Dart', 'TypeScript', 'Hot reload', 'Device frames', 'Git', 'Integrated terminal', 'VS Code shortcuts', 'Tab completions', 'Ctrl+K edits'];
+const marquee = ['Websites', 'Flutter', 'React Native', 'Expo', 'TypeScript', 'Python', 'Go', 'Rust', 'C#', 'Java', 'PHP', 'Swift', 'Bookings', 'Shops', 'Git', 'Terminal'];
 
 /** Where each step's node sits on the orbit curve (x, y as % of the 1200×260 drawing). */
 const nodes = [['16.67%', '51.2%'], ['50%', '27.9%'], ['83.33%', '51.2%']];
 
 const steps = [
-  { n: '01', title: 'Describe it', text: 'Type what you want — a screen, a fix, a whole app. Attach files, errors or a screenshot with @.' },
-  { n: '02', title: 'Watch it build', text: 'The agent edits your code and the phone preview updates as it goes. Every change is a diff you can keep or undo.' },
-  { n: '03', title: 'Ship it', text: 'Run it on any device frame, commit from the side bar, and build your Android APK.' },
+  { n: '01', title: 'Describe it', text: 'Write what you want in your own language: a website, an app, a program, or one small fix. A screenshot helps.' },
+  { n: '02', title: 'Watch it build', text: 'It plans, builds and checks its own work while you look at the running result. Keep or undo every change.' },
+  { n: '03', title: 'Ship it', text: 'Build the finished website for any web host, build your Android app in our cloud, or run the program right there.' },
 ];
 
 export default async function Home() {
@@ -49,14 +48,14 @@ export default async function Home() {
           <div className="hero-left">
             <p className="hero-kicker">
               <span className="hero-pill-dot" />
-              <FlutterLogo size={10} />
-              <span>Flutter</span>
-              <span className="hero-kicker-pill"><ReactLogo size={12} /> React Native</span>
+              <span>Apps</span>
+              <span className="hero-kicker-pill">Websites</span>
+              <span>Programs</span>
             </p>
             <h1 id="hero-title" className="hero-display">
-              <span className="line"><span>Build mobile apps</span></span>
-              <span className="line"><span>with an AI that</span></span>
-              <span className="line"><span><em>sees</em> your phone.</span></span>
+              <span className="line"><span>Apps, websites,</span></span>
+              <span className="line"><span>and programs,</span></span>
+              <span className="line"><span>made by <em>asking.</em></span></span>
             </h1>
           </div>
 
@@ -64,13 +63,13 @@ export default async function Home() {
             <div className="hero-card glass">
               <p className="hero-card-tag">
                 <span className="hero-pill-dot" />
-                Live phone preview
+                Live preview
               </p>
               <p className="hero-card-lead">
-                Describe a screen. <em>Watch it</em> come alive.
+                Say what you need. <em>Watch it</em> come alive.
               </p>
               <p className="hero-card-text">
-                Atomvs writes the code, shows every diff, and you watch the app change on a real device frame — all in one window.
+                Atomvs plans it, builds it and checks it, while you see it running on a computer or phone screen beside the chat.
               </p>
               <PlatformPicker windowsUrl={windows.url} appImageUrl={downloads.appImage?.url} debUrl={downloads.deb?.url} version={downloads.version} />
             </div>
@@ -84,35 +83,66 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── 01 · The workspace, live ─────────────────────────── */}
+      {/* ── 01 · One window, three kinds of things ───────────── */}
       <section id="demo" className="section demo-section scroll-mt-16">
         <div className="horizon" aria-hidden="true"><span /></div>
         <div className="wrap">
           <div className="section-head" data-split>
             <div>
-              <p className="kicker"><span className="idx">01</span><span className="dot" />Live workspace</p>
-              <h2 className="display section-title">Watch it <em>build,</em> line by line.</h2>
+              <p className="kicker"><span className="idx">01</span><span className="dot" />One sentence</p>
+              <h2 className="display section-title">Ask for it. <em>Watch it appear.</em></h2>
             </div>
-            <p className="lead">The agent reads your project, plans, and writes the screen — and the phone preview fills in as the code lands. Every change is a diff you can keep or undo.</p>
+            <p className="lead">Your projects on the left, the chat in the middle, the running result beside it. Every change to your files can be kept or undone.</p>
           </div>
           <div className="hero-stage mx-auto max-w-[1180px]">
-            <LiveDemo />
+            <WorkDemo />
           </div>
+        </div>
+      </section>
+
+      {/* ── 02 · Websites ────────────────────────────────────── */}
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head" data-split>
+            <div>
+              <p className="kicker"><span className="idx">02</span><span className="dot" />Websites</p>
+              <h2 className="display section-title">No two sites <em>look the same.</em></h2>
+            </div>
+            <p className="lead">A bakery should not look like a law firm. Atomvs picks a look that belongs to the business, and never the one it used for you last time.</p>
+          </div>
+        </div>
+        <Made />
+        <p className="wrap made-note">Example businesses, invented for this page. The sites were built by the Atomvs website engine.</p>
+      </section>
+
+      <section className="section">
+        <div className="wrap grid items-center gap-14 lg:grid-cols-[1fr_1.5fr]">
+          <div className="flex flex-col gap-6" data-split>
+            <p className="kicker"><span className="dot" />Bookings</p>
+            <h2 className="display display-md section-title">Customers book. <em>You see it.</em></h2>
+            <p className="lead">Visitors only see times that are really free and long enough for the service. You confirm, call or cancel on a private page that only you can open.</p>
+            <ul className="spec-list" data-split-rest>
+              <li><span>For</span>Barbers, clinics, garages, teachers, tables</li>
+              <li><span>Also keeps</span>Messages and shop orders</li>
+              <li><span>Stored in</span>Your own Supabase database</li>
+            </ul>
+          </div>
+          <BookingShow />
         </div>
       </section>
 
       {/* ── Ticker ───────────────────────────────────────────── */}
       <Marquee items={marquee} />
 
-      {/* ── 02 · Features ────────────────────────────────────── */}
+      {/* ── Features ─────────────────────────────────────────── */}
       <section className="section">
         <div className="wrap">
           <div className="section-head" data-split>
             <div>
-              <p className="kicker"><span className="idx">02</span><span className="dot" />One window</p>
-              <h2 className="display section-title">Code, phone and AI — <em>side by side.</em></h2>
+              <p className="kicker"><span className="idx">03</span><span className="dot" />One window</p>
+              <h2 className="display section-title">Code, preview and AI, <em>side by side.</em></h2>
             </div>
-            <p className="lead">No copying code between a chat tab and your editor. No guessing what changed. Everything you need to ship a mobile app, in one place.</p>
+            <p className="lead">Never look at the code if you do not want to. When you do, it is a full editor, not a locked box: the files are yours, on your computer.</p>
           </div>
           <Bento />
         </div>
@@ -123,10 +153,10 @@ export default async function Home() {
         <div className="wrap">
           <div className="section-head" data-split>
             <div>
-              <p className="kicker"><span className="idx">03</span><span className="dot" />How it works</p>
-              <h2 className="display section-title">From a sentence to a <em>running app.</em></h2>
+              <p className="kicker"><span className="idx">04</span><span className="dot" />How it works</p>
+              <h2 className="display section-title">From a sentence to <em>something that runs.</em></h2>
             </div>
-            <p className="lead">Three steps, one window, no setup. Describe it, watch it build, ship it.</p>
+            <p className="lead">Three steps in one window.</p>
           </div>
 
           <div className="orbit">
@@ -165,27 +195,20 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── 04 · New project ─────────────────────────────────── */}
+      {/* ── 05 · The first message ───────────────────────────── */}
       <section className="section">
         <div className="wrap grid items-center gap-14 lg:grid-cols-[1fr_1.3fr]">
           <div className="flex flex-col gap-6" data-split>
-            <p className="kicker"><span className="idx">04</span><span className="dot" />New project</p>
-            <h2 className="display display-md section-title">Pick a framework. <em>Start building.</em></h2>
-            <p className="lead">Flutter or React Native, from a template or from a sentence. Managed mode runs the toolchain for you — nothing to install first.</p>
+            <p className="kicker"><span className="idx">05</span><span className="dot" />Nothing to set up</p>
+            <h2 className="display display-md section-title">No questions first. <em>Just say it.</em></h2>
+            <p className="lead">You do not choose a framework. Your first message decides what is made, and Atomvs answers in the language you write in.</p>
             <ul className="spec-list" data-split-rest>
-              <li><span>Frameworks</span>Flutter · React Native · Expo</li>
-              <li><span>Toolchain</span>Managed, or your local CLI</li>
-              <li><span>Start from</span>A template, a repo, or a sentence</li>
+              <li><span>Phone apps</span>Flutter · React Native with Expo</li>
+              <li><span>Websites</span>React · TypeScript · Tailwind CSS</li>
+              <li><span>Programs</span>Python, Go, Rust, C#, Java and more</li>
             </ul>
           </div>
-          <div className="shot-stage">
-            <div className="tilt" data-reveal>
-              <Screenshot src="/screens/new-project.png" alt="The New Project dialog in Atomvs with Flutter selected, toolchain options and templates" />
-            </div>
-            <span className="chip glass chip-a" data-speed="-70"><i className="chip-dot" />Flutter 3.24 ready</span>
-            <span className="chip glass chip-b" data-speed="50">Hot reload · 412 ms</span>
-            <span className="chip glass chip-c" data-speed="-35">Managed toolchain ✓</span>
-          </div>
+          <Asks />
         </div>
       </section>
 
@@ -198,7 +221,7 @@ export default async function Home() {
         </div>
         <div className="wrap eclipse-content" data-split>
           <p className="kicker"><span className="dot" />Free to start</p>
-          <h2 className="display section-title">Your next app starts with <em>one sentence.</em></h2>
+          <h2 className="display section-title">It starts with <em>one sentence.</em></h2>
           <p className="lead">Free to start. Upgrade when you build every day.</p>
           <div className="flex flex-wrap justify-center gap-3" data-split-rest>
             <a href={windows.url} className="btn-shine press"><span>Download for Windows</span></a>

@@ -1,7 +1,7 @@
 /** Site-wide settings. Public values come from NEXT_PUBLIC_* env vars (see .env.example), except the download URL. */
 export const site = {
   name: 'Atomvs',
-  tagline: 'The AI code editor for mobile apps',
+  tagline: 'Apps, websites and programs, made by asking',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.atomvs.com',
   /** The public repo the desktop app is released to (the source repo is private). */
   releasesRepo: 'ahmedalouzi/atomvs-releases',
