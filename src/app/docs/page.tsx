@@ -7,7 +7,8 @@ export const metadata: Metadata = { title: 'Docs' };
 const toc = [
   ['getting-started', 'Getting started'],
   ['projects', 'Projects'],
-  ['preview', 'Phone preview'],
+  ['preview', 'Preview'],
+  ['websites', 'Websites'],
   ['ai', 'AI agent and chat'],
   ['tab', 'Tab and Ctrl+K'],
   ['rules', 'Project rules'],
@@ -36,7 +37,7 @@ const shortcuts = [
 export default function DocsPage() {
   return (
     <div className="wrap pb-24">
-      <PageHero kicker="Docs" title={<>Atomvs <em>docs.</em></>} lead="Everything you need to build Flutter and React Native apps with Atomvs." />
+      <PageHero kicker="Docs" title={<>Atomvs <em>docs.</em></>} lead="How to make apps, websites and programs with Atomvs." />
       <div className="grid gap-12 lg:grid-cols-[220px_1fr]">
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <nav aria-label="On this page" className="flex flex-col gap-1.5 text-sm">
@@ -53,23 +54,33 @@ export default function DocsPage() {
         <h2 id="getting-started">Getting started</h2>
         <ol>
           <li><Link href="/download">Download</Link> and install Atomvs.</li>
-          <li>Create a free account in the app, or sign in.</li>
-          <li>On the start page, choose <strong>Open project</strong>, <strong>New project</strong>, <strong>Clone repo</strong> or <strong>Connect via SSH</strong>.</li>
+          <li>Press <strong>Sign in</strong>. Your browser opens this website; after signing in you are back in the app.</li>
+          <li>Write what you want in the box and press Enter. Or open a project you already have, clone a repository, or connect over SSH.</li>
         </ol>
         <p>Atomvs looks and works like VS Code: the same menus, command palette (<kbd>Ctrl+Shift+P</kbd>) and shortcuts. To bring over your editor settings, open <strong>Settings › General › Import Settings from VS Code</strong>.</p>
 
         <h2 id="projects">Projects</h2>
-        <p><strong>New project</strong> asks for a framework (Flutter or React Native), a toolchain and how to start:</p>
+        <p>There is no framework to choose. Your first message decides what is made, and the project gets its own folder in <code>Atomvs</code> in your home folder:</p>
         <ul>
-          <li><strong>Managed</strong> — Atomvs runs the toolchain for you; nothing to install.</li>
-          <li><strong>Local CLI</strong> — uses the Flutter or React Native SDK on your computer. Set the Flutter path in <strong>Settings › Mobile SDKs</strong>.</li>
-          <li><strong>From template</strong> — Blank, Material App, Bottom Navigation (Flutter), or Blank and Tabs (React Native).</li>
-          <li><strong>Describe with AI</strong> — write a sentence about the app and the agent scaffolds the first version.</li>
+          <li><strong>Phone app</strong> — with Flutter, or React Native and Expo when you ask for it.</li>
+          <li><strong>Website</strong> — pages, pictures, a shop or bookings, ready for computer and phone.</li>
+          <li><strong>Program</strong> — in the language that suits the task, or the one you name. When that language is not on your computer, Atomvs offers to install it.</li>
         </ul>
+        <p>The projects on the left keep their own chats. Write in the language you like; Atomvs answers in the same one.</p>
         <p><strong>Clone repo</strong> clones a Git repository (https or SSH) into a folder you choose and opens it. Private repositories use your usual Git credentials.</p>
 
-        <h2 id="preview">Phone preview</h2>
-        <p>The preview pane shows your app inside a device frame. Pick the device from the phone icon in the top bar, press <kbd>F5</kbd> to start, and use <strong>Detach</strong> to move the phone into its own window.</p>
+        <h2 id="preview">Preview</h2>
+        <p>The result runs beside the chat. Apps are shown in a device frame: pick the device from the phone icon, press <kbd>F5</kbd> to start. Websites are shown on a computer, a tablet or a phone; click <code>localhost</code> above them to open the site in your browser. <strong>Detach</strong> moves the preview into its own window.</p>
+
+        <h2 id="websites">Websites: bookings, messages, publishing</h2>
+        <p>A site for a business one visits by appointment gets a booking page. Visitors choose a service, a day and a time that is still free. You see bookings, messages and orders at <code>/owner</code> on your site.</p>
+        <ol>
+          <li>Try it in the preview first: until a database is connected, everything stays in your browser.</li>
+          <li>Open <strong>Database</strong>, connect Supabase and create the database for this project. It belongs to your Supabase account.</li>
+          <li>Under <strong>Website bookings and messages</strong>, press <strong>Turn on</strong> and approve the change.</li>
+          <li>Copy the owner&apos;s private link and keep it to yourself: whoever has it sees the bookings. <strong>New link</strong> makes the old one worthless.</li>
+        </ol>
+        <p><strong>Publish</strong> builds the finished site and opens its folder. Upload that folder to any web host. Atomvs does not upload it for you.</p>
 
         <h2 id="ai">AI agent and chat</h2>
         <p>The chat on the right is an agent: it reads files, searches your project, runs commands and edits code. Each step appears inside its reply (Read, Searched, Edited), and every changed file gets a card with its diff.</p>

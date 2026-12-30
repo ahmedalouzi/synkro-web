@@ -13,8 +13,8 @@ const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['nor
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} — ${site.tagline}`, template: `%s · ${site.name}` },
-  description: 'Atomvs is a desktop code editor with an AI agent for building Flutter and React Native apps, with a live phone preview and one-click Android builds.',
-  openGraph: { title: site.name, description: site.tagline, images: ['/screens/workspace.png'] },
+  description: 'Say what you need and watch it being built: phone apps, websites with bookings and shops, and programs in any language. Atomvs is a desktop app with an AI agent, a live preview and a full code editor.',
+  openGraph: { title: site.name, description: site.tagline, images: [{ url: '/made/og.jpg', width: 1200, height: 630 }] },
 };
 
 /**
