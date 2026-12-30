@@ -356,3 +356,22 @@
 }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes pulse { 50% { opacity: .15; } }
+
+/* ── What Atomvs makes: example websites, a booking, first messages (Made.tsx) ── */
+.made { display: flex; gap: clamp(14px, 2vw, 26px); overflow-x: auto; scroll-snap-type: x proximity; padding: 6px clamp(20px, 5vw, 76px) 26px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
+.made-item { flex: none; width: min(84vw, 620px); scroll-snap-align: center; }
+.made-item img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 40px 70px -40px rgba(90,100,255,.6); transition: transform .5s var(--ease-out); }
+.made-item:hover img { transform: translateY(-8px); }
+.made-item figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 18px 4px 0; font-size: 16px; color: #a1a1aa; }
+.made-item strong { color: #fff; font-weight: 600; }
+.made-note { padding-top: 6px; font-size: 14px; color: #8b8b95; }
+.booking-show { position: relative; padding-bottom: 7%; }
+.booking-owner img { width: 84%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 50px 90px -50px rgba(90,100,255,.7); }
+.booking-phone { position: absolute; right: 0; bottom: 0; width: 23%; padding: 6px; border-radius: 30px; background: #08080c; box-shadow: 0 0 0 1px rgba(255,255,255,.22), 0 40px 70px -20px #000; }
+.booking-phone img { display: block; width: 100%; height: auto; border-radius: 24px; }
+.asks { display: grid; gap: 12px; }
+.asks li { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 22px; border-radius: 18px; border: 1px solid rgba(255,255,255,.1); background: rgba(18,18,26,.8); }
+.asks p { font-size: clamp(16px, 1.5vw, 20px); color: #fff; }
+.asks span { flex: none; display: inline-flex; align-items: center; gap: 9px; font-size: 14.5px; color: #c7c9ff; }
+.asks i { width: 8px; height: 8px; border-radius: 50%; background: #47c5fb; box-shadow: 0 0 12px #47c5fb; }
+@media (max-width: 560px) { .asks li { flex-direction: column; align-items: flex-start; gap: 8px; } .booking-owner img { width: 100%; } .booking-phone { width: 34%; border-radius: 20px; padding: 5px; } .booking-phone img { border-radius: 16px; } .booking-show { padding-bottom: 24%; } }
