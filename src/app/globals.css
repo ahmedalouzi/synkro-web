@@ -278,3 +278,8 @@ details[open]::details-content { block-size: auto; }
   .press:active, .lift:hover { transform: none; }
   .glass::after { display: none; }
 }
+
+/* Signing in: nothing else on the page. */
+body:has(.login-page) > :is(header, footer) { display: none; }
+body:has(.login-page) > main { padding-top: 0; }
+.login-page { min-height: 100vh; }
