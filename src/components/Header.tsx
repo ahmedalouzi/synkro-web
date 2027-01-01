@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { site } from '@/lib/config';
+import { AccountLink } from './AccountLink';
 import { AtomvsLogo } from './Logos';
 import { HeaderShell, MobileMenu, NavLinks } from './NavLinks';
 
@@ -24,9 +25,7 @@ export function Header() {
         </Link>
 
         <div className="flex items-center justify-end gap-2">
-          <Link href="/account" className="press hidden rounded-full px-3.5 py-2 text-[12.5px] font-semibold uppercase tracking-[.08em] text-ink/80 transition-colors hover:text-ink sm:inline-flex">
-            Sign in
-          </Link>
+          <AccountLink className="press hidden rounded-full px-3.5 py-2 text-[12.5px] font-semibold uppercase tracking-[.08em] text-ink/80 transition-colors hover:text-ink sm:inline-flex" />
           <Link href="/download" className="press rounded-full bg-white px-4 py-2 text-[12.5px] font-semibold uppercase tracking-[.08em] text-[#0b0b12] transition-opacity hover:opacity-90">
             Download
           </Link>
