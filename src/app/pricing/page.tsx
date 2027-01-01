@@ -8,11 +8,11 @@ export const metadata: Metadata = { title: 'Pricing' };
 const faq = [
   {
     q: 'What are credits?',
-    a: 'Credits measure the AI work the agent and chat do for you. Short questions use a few; long agent tasks on large projects use more. Free includes 150 credits a month, Pro 5,000 and Pro+ 12,000. Your balance is always visible in Atomvs under Settings › Plan & Usage.',
+    a: 'Credits measure the AI work the agent and chat do for you. Short questions use a few; long agent tasks on large projects use more. Free includes 100 credits a month, Pro 5,000 and Pro+ 12,000. Your balance is always visible in Atomvs under Settings › Plan & Usage.',
   },
   {
     q: 'How many apps is that?',
-    a: 'Roughly 3–4 apps on Free, about 100 on Pro and about 300 on Pro+. The real number depends on how big each app is and how much you iterate on it.',
+    a: 'It depends on how big the app is and how much you change it. Atomvs shows the credits of each request while it works, so you can see on Free what yours needs.',
   },
   {
     q: 'What happens when I run out?',
@@ -27,8 +27,8 @@ const faq = [
     a: 'Pay for a year up front and get two months free: Pro is $250 a year instead of $300, and Pro+ is $500 instead of $600.',
   },
   {
-    q: 'What is the “Made with Atomvs” badge?',
-    a: 'Apps built on the Free plan show a small “Made with Atomvs” badge. Pro and Pro+ remove it.',
+    q: 'Do my apps carry an Atomvs badge?',
+    a: 'No, on every plan. What you build carries your own name and icon.',
   },
   {
     q: 'Can I cancel any time?',

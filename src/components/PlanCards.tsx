@@ -7,7 +7,7 @@ import { plans, site, type Plan } from '@/lib/config';
 type Billing = 'monthly' | 'yearly';
 
 const MAX_CREDITS = Math.max(...plans.map((p) => p.credits));
-/** Log scale so 150 credits still shows as a visible sliver next to 12,000. */
+/** Log scale so 100 credits still shows as a visible sliver next to 12,000. */
 const meter = (credits: number) => Math.log10(credits) / Math.log10(MAX_CREDITS);
 const fmt = (n: number) => n.toLocaleString('en-US');
 
@@ -161,15 +161,8 @@ function PlanSpecs({ plan }: { plan: Plan }) {
       </Tile>
 
       <Tile icon={Icon.badge} label="Your apps">
-        {plan.badge ? (
-          <span className="spec-madewith">
-            <i aria-hidden="true" />
-            Made with Atomvs
-          </span>
-        ) : (
-          <span className="spec-chip spec-chip--on">Clean, no badge</span>
-        )}
-        <span className="spec-note">{plan.badge ? 'badge shown' : 'your brand only'}</span>
+        <span className="spec-chip spec-chip--on">Clean, no badge</span>
+        <span className="spec-note">your brand only</span>
       </Tile>
     </div>
   );
@@ -201,7 +194,7 @@ export function PlanCards() {
                 <div className="plan-credits">
                   <div className="flex items-baseline justify-between gap-3">
                     <span className="plan-credits-num">{fmt(plan.credits)} credits</span>
-                    <span className="plan-credits-apps">≈ {plan.apps} / month</span>
+                    <span className="plan-credits-apps">a month</span>
                   </div>
                   <span className="plan-meter" aria-hidden="true">
                     <span style={{ '--fill': meter(plan.credits) } as React.CSSProperties} />
@@ -231,11 +224,10 @@ export function PlanCompare() {
     { label: 'Price', cell: (p) => (p.monthly === 0 ? '$0' : `$${p.monthly} / month`) },
     { label: 'Yearly (2 months free)', cell: (p) => (p.yearly === null ? '—' : `$${fmt(p.yearly)} / year`) },
     { label: 'Credits each month', cell: (p) => fmt(p.credits) },
-    { label: 'Roughly', cell: (p) => p.apps },
     { label: 'Models', cell: (p) => p.models },
     { label: 'Build APK', cell: (p) => `${p.apkPerDay} a day` },
     { label: 'When credits run out', cell: (p) => p.whenOut },
-    { label: '“Made with Atomvs” badge', cell: (p) => (p.badge ? 'Shown' : <span className="inline-flex"><Check on={false} /><span className="sr-only">Removed</span></span>) },
+    { label: 'Atomvs badge in your apps', cell: () => 'None' },
   ];
   return (
     <div className="compare glass">

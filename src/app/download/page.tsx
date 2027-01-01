@@ -46,7 +46,7 @@ const requirements = [
   ['Memory', '8 GB', '16 GB'],
   ['Disk', '4 GB free', '10 GB free on an SSD'],
   ['Flutter SDK', 'Not needed in Managed mode', 'Install it for live Flutter preview and Local CLI mode'],
-  ['Node.js', 'Node.js 22.13 or newer for websites and React Native / Expo apps', 'Node.js 24 LTS'],
+  ['Node.js', 'Atomvs gets it when a project needs it', 'Node.js 24 LTS'],
   ['Android builds', 'None on your computer: Build APK runs in our cloud', 'An Atomvs account'],
 ];
 
