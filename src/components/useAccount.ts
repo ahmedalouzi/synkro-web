@@ -3,6 +3,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Account } from '@/lib/session';
 
+/** Tells the header when somebody signed in or out on the page. */
+export const SIGNED_IN_EVENT = 'atomvs:signed-in';
+
 export type AccountState =
   | { status: 'loading' }
   | { status: 'signed-out' }
@@ -36,6 +39,10 @@ export function useAccount() {
   useEffect(() => {
     void reload();
   }, [reload]);
+
+  useEffect(() => {
+    if (state.status === 'signed-in' || state.status === 'signed-out') window.dispatchEvent(new CustomEvent(SIGNED_IN_EVENT, { detail: state.status === 'signed-in' }));
+  }, [state.status]);
 
   const signOut = useCallback(async () => {
     await fetch('/api/auth/signout', { method: 'POST' }).catch(() => undefined);

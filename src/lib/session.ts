@@ -57,6 +57,8 @@ export function setSession(tokens: { sessionToken: string; refreshToken?: string
   if (tokens.refreshToken) jar.set(REFRESH_COOKIE, tokens.refreshToken, options);
 }
 
+export const hasSession = () => Boolean(cookies().get(SESSION_COOKIE)?.value);
+
 export function clearSession() {
   const jar = cookies();
   jar.delete(SESSION_COOKIE);

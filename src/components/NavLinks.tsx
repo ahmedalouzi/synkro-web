@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
 import { nav } from '@/lib/config';
+import { useSignedIn } from './AccountLink';
 
 function isCurrent(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -48,6 +49,7 @@ export function NavLinks() {
 export function MobileMenu() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const signedIn = useSignedIn();
   useEffect(() => setOpen(false), [pathname]);
   return (
     <div className="relative md:hidden">
@@ -65,7 +67,7 @@ export function MobileMenu() {
       </button>
       {open && (
         <nav id="mobile-menu" className="mobile-menu glass absolute right-0 top-12 flex w-52 flex-col gap-1 rounded-2xl p-2" aria-label="Main (mobile)">
-          {[...nav, { href: '/account', label: 'Sign in' }].map((item) => (
+          {[...nav, { href: '/account', label: signedIn ? 'Account' : 'Sign in' }].map((item) => (
             <Link
               key={item.href}
               href={item.href}

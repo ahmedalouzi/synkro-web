@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { site } from '@/lib/config';
+import { AccountLink } from './AccountLink';
 import { AtomvsLogo } from './Logos';
 
 const columns = [
@@ -28,9 +29,11 @@ export function Footer() {
           <div key={col.title} className="flex flex-col gap-3 text-sm">
             <span className="kicker text-[10.5px]">{col.title}</span>
             {col.links.map((l) => (
-              <Link key={l.href} href={l.href} className="footer-link">
-                {l.label}
-              </Link>
+              l.href === '/account' ? <AccountLink key={l.href} className="footer-link" /> : (
+                <Link key={l.href} href={l.href} className="footer-link">
+                  {l.label}
+                </Link>
+              )
             ))}
           </div>
         ))}

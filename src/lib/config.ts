@@ -13,6 +13,8 @@ export const site = {
    */
   downloadWindows: 'https://github.com/ahmedalouzi/atomvs-releases/releases',
   windowsInstallerName: 'Atomvs-Setup-0.1.0.exe',
+  /** The address in the Terms and the Privacy Policy. */
+  contactEmail: 'support@atomvs.com',
   /** Where /beta-feedback sends answers (by email; there is no feedback endpoint yet). */
   feedbackEmail: 'support@atomvs.com',
   /** Yearly prices are shown only when they can be bought: the server sells monthly plans (STRIPE_PRICE_PRO, STRIPE_PRICE_PRO_PLUS). */
