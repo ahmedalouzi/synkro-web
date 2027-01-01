@@ -46,7 +46,7 @@ const requirements = [
   ['Memory', '8 GB', '16 GB'],
   ['Disk', '4 GB free', '10 GB free on an SSD'],
   ['Flutter SDK', 'Not needed in Managed mode', 'Install it for live Flutter preview and Local CLI mode'],
-  ['Node.js', 'Node.js 22.13 or newer for React Native / Expo projects (Expo SDK 58)', 'Node.js 24 LTS'],
+  ['Node.js', 'Atomvs gets it when a project needs it', 'Node.js 24 LTS'],
   ['Android builds', 'None on your computer: Build APK runs in our cloud', 'An Atomvs account'],
 ];
 
@@ -114,8 +114,8 @@ export default async function DownloadPage() {
       <section className="mt-16 grid gap-8 sm:grid-cols-3" data-reveal>
         {[
           ['1. Install', 'Run the installer. Windows asks you to confirm the first launch (see below).'],
-          ['2. Sign in', 'Create a free account in the app, or sign in with your existing one.'],
-          ['3. Build', 'Open a folder, clone a repository, or create a Flutter or React Native project.'],
+          ['2. Sign in', 'Atomvs opens this website for signing in, then brings you back to the app.'],
+          ['3. Build', 'Write what you want in the box: a website, an app or a program. Or open a project you already have.'],
         ].map(([title, text]) => (
           <div key={title} className="flex flex-col gap-1.5">
             <h3 className="font-medium">{title}</h3>

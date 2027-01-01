@@ -5,7 +5,7 @@ import { cookies } from 'next/headers';
  * httpOnly cookies the browser's JavaScript can never read, and the API needs no CORS.
  */
 
-const API = (process.env.SYNKRO_API_URL || 'https://api.atomvs.com').replace(/\/+$/, '');
+export const API = (process.env.SYNKRO_API_URL || 'https://api.atomvs.com').replace(/\/+$/, '');
 const SESSION_COOKIE = 'synkro_session';
 const REFRESH_COOKIE = 'synkro_refresh';
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
@@ -14,6 +14,7 @@ export interface Account {
   email: string;
   tier?: string;
   plan?: string;
+  emailVerified?: boolean;
   weeklyPoolUsd?: number;
   weeklyUsedUsd?: number;
   weekResetsAt?: string;
@@ -28,7 +29,7 @@ export class ApiError extends Error {
   }
 }
 
-async function call(path: string, init: RequestInit & { token?: string } = {}) {
+export async function call(path: string, init: RequestInit & { token?: string } = {}) {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   if (init.token) headers.Authorization = `Bearer ${init.token}`;
   let res: Response;
@@ -38,11 +39,11 @@ async function call(path: string, init: RequestInit & { token?: string } = {}) {
     throw new ApiError('The Atomvs server is not reachable right now. Try again in a moment.', 503);
   }
   const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new ApiError(body?.message || `Request failed (${res.status})`, res.status);
+  if (!res.ok) throw new ApiError(body?.message || body?.error || `Request failed (${res.status})`, res.status);
   return body;
 }
 
-function setSession(tokens: { sessionToken: string; refreshToken?: string }) {
+export function setSession(tokens: { sessionToken: string; refreshToken?: string }) {
   const jar = cookies();
   const options = { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax' as const, path: '/', maxAge: MAX_AGE };
   jar.set(SESSION_COOKIE, tokens.sessionToken, options);

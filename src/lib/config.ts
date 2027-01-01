@@ -31,8 +31,6 @@ export interface Plan {
   yearly: number | null;
   /** AI credits included each month. */
   credits: number;
-  /** Roughly how many apps those credits build. */
-  apps: string;
   models: string;
   /**
    * Cloud Android builds per rolling 24 hours. Must match PLAN_POLICIES.dailyBuilds on the server
@@ -40,8 +38,6 @@ export interface Plan {
    */
   apkPerDay: number;
   whenOut: string;
-  /** Apps built on this plan show the "Made with Atomvs" badge. */
-  badge: boolean;
   /** Which planet the card wears (public/textures/planets). */
   planet: 'moon' | 'saturn' | 'jupiter';
   highlight?: 'popular' | 'max';
@@ -58,12 +54,10 @@ export const plans: Plan[] = [
     tagline: 'Everything you need to build your first apps.',
     monthly: 0,
     yearly: null,
-    credits: 150,
-    apps: '3–4 apps',
+    credits: 100,
     models: 'Fast model',
     apkPerDay: 3,
     whenOut: 'Pauses until your credits refresh',
-    badge: true,
     planet: 'moon',
   },
   {
@@ -73,11 +67,9 @@ export const plans: Plan[] = [
     monthly: 25,
     yearly: 250,
     credits: 5000,
-    apps: '100 apps',
     models: 'Every model',
     apkPerDay: 10,
     whenOut: 'Keeps going on the fast model',
-    badge: false,
     planet: 'saturn',
     highlight: 'popular',
   },
@@ -88,11 +80,9 @@ export const plans: Plan[] = [
     monthly: 50,
     yearly: 500,
     credits: 12000,
-    apps: '300 apps',
     models: 'Every model, strongest first',
     apkPerDay: 20,
     whenOut: 'Keeps going on the fast model',
-    badge: false,
     planet: 'jupiter',
     highlight: 'max',
   },
