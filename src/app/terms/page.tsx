@@ -17,14 +17,14 @@ export default function TermsPage() {
       <p>You need an account to use the AI features. Keep your password safe; you are responsible for activity on your account. You must be at least [13/16] years old.</p>
 
       <h2>Plans, usage and limits</h2>
-      <p>The Free plan and paid plans include a weekly amount of AI usage, Tab completion limits and short-term rate limits, as described on the pricing page. Today the Free plan includes US$0.50 of AI usage per week and 2,000 Tab completions per month; Pro includes US$5.00 per week and unlimited Tab completions. Weekly usage refreshes every Monday at 00:00 UTC, and unused usage does not carry over. We may adjust limits to keep the service reliable and fair, and we will tell you before reducing what a paid plan includes.</p>
+      <p>AI work is measured in credits. The Free plan includes 100 credits a month, Pro 5,000 and Pro+ 12,000. What is left at the end of a period does not carry over. Bought credits last 12 months. There are also daily limits on cloud builds and short-term rate limits; the pricing page shows what each plan includes. We may adjust limits to keep the service reliable and fair, and we will tell you before reducing what a paid plan includes.</p>
 
       <h2>Payments and cancellation</h2>
       <ul>
         <li>Paid plans renew automatically each billing period until you cancel.</li>
         <li>You can cancel at any time; you keep the paid plan until the end of the current period.</li>
         <li>Refunds: [policy — for example, a full refund within 7 or 14 days of the first Pro payment].</li>
-        <li>Payments are processed by [provider], and prices may include taxes depending on your location.</li>
+        <li>Payments are processed by Stripe. Prices are in US dollars, and tax is added where the law requires it.</li>
       </ul>
 
       <h2>Your code</h2>

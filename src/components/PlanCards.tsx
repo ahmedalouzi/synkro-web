@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { plans, site, type Plan } from '@/lib/config';
+import { useCheckout, usePayments } from './useCheckout';
 
 type Billing = 'monthly' | 'yearly';
 
@@ -60,24 +61,30 @@ function Price({ plan, billing }: { plan: Plan; billing: Billing }) {
   );
 }
 
-function Cta({ plan }: { plan: Plan }) {
-  if (plan.monthly === 0) {
+const planKey = (name: string | null | undefined) => (/^pro[\s_+-]*(plus|\+)$/i.test(name ?? '') ? 'pro_plus' : /^pro$/i.test(name ?? '') ? 'pro' : 'free');
+
+function Cta({ plan, payments, checkout }: { plan: Plan; payments: ReturnType<typeof usePayments>; checkout: ReturnType<typeof useCheckout> }) {
+  if (plan.id === 'free') {
     return (
       <Link href="/download" className="plan-cta plan-cta--ghost press">
         Download for free
       </Link>
     );
   }
-  if (site.checkoutUrl) {
+  const item = plan.id;
+  const has = payments?.plan ? planKey(payments.plan) : 'free';
+  if (has === item) return <Link href="/account/billing" className="plan-cta plan-cta--ghost press">Your plan · Manage</Link>;
+  if (payments?.open) {
+    // Somebody who already pays switches the plan they have (Stripe's own page), never a second subscription.
     return (
-      <a href={site.checkoutUrl} className="plan-cta press">
-        Upgrade to {plan.name}
-      </a>
+      <button type="button" className="plan-cta press" disabled={checkout.busy !== null} onClick={() => void checkout.open(item)}>
+        {checkout.busy === item ? 'Opening…' : has === 'free' ? `Get ${plan.name}` : `Switch to ${plan.name}`}
+      </button>
     );
   }
   return (
     <span className="plan-cta plan-cta--soon" aria-disabled="true">
-      {plan.name} opens soon
+      {payments ? `${plan.name} opens soon` : plan.name}
     </span>
   );
 }
@@ -171,9 +178,12 @@ function PlanSpecs({ plan }: { plan: Plan }) {
 /** The three plans side by side, each wearing its planet, with a monthly / yearly switch. */
 export function PlanCards() {
   const [billing, setBilling] = useState<Billing>('monthly');
+  const payments = usePayments();
+  const checkout = useCheckout();
   return (
     <div className="flex flex-col gap-10">
-      <BillingToggle value={billing} onChange={setBilling} />
+      {site.yearlyPlans && <BillingToggle value={billing} onChange={setBilling} />}
+      {checkout.error && <p role="alert" className="rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-200">{checkout.error}</p>}
       <div className="plan-grid motion-keep">
         {plans.map((plan, i) => (
           <div key={plan.id} data-reveal style={{ transitionDelay: `${i * 110}ms` }} className="plan-slot">
@@ -204,9 +214,11 @@ export function PlanCards() {
                 <PlanSpecs plan={plan} />
 
                 <div className="mt-auto flex flex-col gap-2">
-                  <Cta plan={plan} />
-                  {plan.monthly > 0 && !site.checkoutUrl && (
-                    <p className="text-center text-xs text-faint">Payments are being set up. Start on Free — your account carries over.</p>
+                  <Cta plan={plan} payments={payments} checkout={checkout} />
+                  {plan.monthly > 0 && payments && (
+                    <p className="text-center text-xs text-faint">
+                      {payments.open ? 'Plus tax where it applies. Cancel any time.' : 'Payments are being set up. Start on Free — your account carries over.'}
+                    </p>
                   )}
                 </div>
               </div>
@@ -222,7 +234,7 @@ export function PlanCards() {
 export function PlanCompare() {
   const rows: { label: string; cell: (p: Plan) => React.ReactNode }[] = [
     { label: 'Price', cell: (p) => (p.monthly === 0 ? '$0' : `$${p.monthly} / month`) },
-    { label: 'Yearly (2 months free)', cell: (p) => (p.yearly === null ? '—' : `$${fmt(p.yearly)} / year`) },
+    ...(site.yearlyPlans ? [{ label: 'Yearly (2 months free)', cell: (p: Plan) => (p.yearly === null ? '—' : `$${fmt(p.yearly)} / year`) }] : []),
     { label: 'Credits each month', cell: (p) => fmt(p.credits) },
     { label: 'Models', cell: (p) => p.models },
     { label: 'Build APK', cell: (p) => `${p.apkPerDay} a day` },
