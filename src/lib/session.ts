@@ -21,6 +21,13 @@ export interface Account {
   monthlyCompletions?: number | null;
   completionsUsed?: number;
   completionsResetAt?: string;
+  creditsRemaining?: number;
+  billingStatus?: string;
+  billingPeriodEnd?: string | null;
+  cancelAtPeriodEnd?: boolean;
+  hasBillingCustomer?: boolean;
+  /** This account can pay now (in Stripe test mode only the testers can). */
+  payments?: boolean;
 }
 
 export class ApiError extends Error {
@@ -78,27 +85,27 @@ export async function signOut() {
   clearSession();
 }
 
-/** The signed-in account, refreshing an expired session once. Null when signed out. */
-export async function getAccount(): Promise<Account | null> {
+/** A call for the signed-in user, refreshing an expired session once. Null when signed out. */
+export async function callSignedIn(path: string, init: RequestInit = {}) {
   const jar = cookies();
   const token = jar.get(SESSION_COOKIE)?.value;
   if (!token) return null;
   try {
-    return await call('/v1/account/status', { token });
+    return await call(path, { ...init, token });
   } catch (err) {
     if (!(err instanceof ApiError) || err.status !== 401) throw err;
   }
   const refreshToken = jar.get(REFRESH_COOKIE)?.value;
-  if (!refreshToken) {
-    clearSession();
-    return null;
-  }
+  let refreshed;
   try {
-    const refreshed = await call('/v1/auth/refresh', { method: 'POST', body: JSON.stringify({ refreshToken }) });
-    setSession(refreshed);
-    return await call('/v1/account/status', { token: refreshed.sessionToken });
+    if (!refreshToken) throw new ApiError('Signed out', 401);
+    refreshed = await call('/v1/auth/refresh', { method: 'POST', body: JSON.stringify({ refreshToken }) });
   } catch {
     clearSession();
     return null;
   }
+  setSession(refreshed);
+  return await call(path, { ...init, token: refreshed.sessionToken });
 }
+
+export const getAccount = (): Promise<Account | null> => callSignedIn('/v1/account/status');

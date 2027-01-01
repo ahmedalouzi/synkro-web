@@ -1,8 +1,11 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 import { SignInForm } from '@/components/SignInForm';
 import { formatDate, isFree, planName, useAccount } from '@/components/useAccount';
+import { takeWanted } from '@/components/useCheckout';
 
 function Meter({ used, limit }: { used: number; limit: number }) {
   const pct = limit > 0 ? Math.min(100, (used / limit) * 100) : 0;
@@ -15,6 +18,9 @@ function Meter({ used, limit }: { used: number; limit: number }) {
 
 export default function AccountPage() {
   const { state, reload, signOut } = useAccount();
+  const router = useRouter();
+  // Signed in on the way to a paid plan: back to the plans.
+  useEffect(() => { if (state.status === 'signed-in' && takeWanted()) router.push('/pricing'); }, [state.status, router]);
 
   if (state.status === 'loading') {
     return <div className="mx-auto max-w-content px-4 py-24 text-center text-muted sm:px-6">Loading your account…</div>;

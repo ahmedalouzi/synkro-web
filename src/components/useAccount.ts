@@ -26,6 +26,13 @@ export function useAccount() {
     }
   }, []);
 
+  /** Loads it again without the loading screen; what is shown stays when it fails. */
+  const refresh = useCallback(async () => {
+    const res = await fetch('/api/account', { cache: 'no-store' }).catch(() => null);
+    const body = res?.ok ? await res.json().catch(() => null) : null;
+    if (body) setState({ status: 'signed-in', account: body });
+  }, []);
+
   useEffect(() => {
     void reload();
   }, [reload]);
@@ -35,7 +42,7 @@ export function useAccount() {
     setState({ status: 'signed-out' });
   }, []);
 
-  return { state, reload, signOut };
+  return { state, reload, refresh, signOut };
 }
 
 export const planName = (account: Account) => {

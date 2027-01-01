@@ -15,8 +15,8 @@ export const site = {
   windowsInstallerName: 'Atomvs-Setup-0.1.0.exe',
   /** Where /beta-feedback sends answers (by email; there is no feedback endpoint yet). */
   feedbackEmail: 'support@atomvs.com',
-  checkoutUrl: process.env.NEXT_PUBLIC_CHECKOUT_URL || '',
-  billingPortalUrl: process.env.NEXT_PUBLIC_BILLING_PORTAL_URL || '',
+  /** Yearly prices are shown only when they can be bought: the server sells monthly plans (STRIPE_PRICE_PRO, STRIPE_PRICE_PRO_PLUS). */
+  yearlyPlans: false,
 };
 
 export type PlanId = 'free' | 'pro' | 'pro_plus';

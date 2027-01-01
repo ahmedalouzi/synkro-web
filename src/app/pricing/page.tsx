@@ -23,8 +23,12 @@ const faq = [
     a: 'Free uses the fast model. Pro unlocks every model in the model menu. Pro+ unlocks every model and puts the most capable ones first.',
   },
   {
-    q: 'How does yearly billing work?',
-    a: 'Pay for a year up front and get two months free: Pro is $250 a year instead of $300, and Pro+ is $500 instead of $600.',
+    q: 'Can I buy more credits?',
+    a: 'Yes. 500 credits cost $5, on every plan. They last 12 months and are used after the credits of your plan.',
+  },
+  {
+    q: 'How do I pay?',
+    a: 'By card, on Stripe’s payment page. Atomvs never sees your card number.',
   },
   {
     q: 'Do my apps carry an Atomvs badge?',
